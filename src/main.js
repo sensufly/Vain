@@ -864,6 +864,26 @@ function attachPageEvents() {
     });
   });
 
+  // Device change → auto-restart pipeline
+  document.querySelectorAll('[data-action="select-input-device"], [data-action="select-output-device"]').forEach(el => {
+    el.addEventListener('change', async () => {
+      if (pipelineRunning) {
+        await invoke('stop_pipeline');
+        const inputSel = document.querySelector('[data-action="select-input-device"]');
+        const outputSel = document.querySelector('[data-action="select-output-device"]');
+        const input_device = inputSel?.value || null;
+        const output_device = outputSel?.value || null;
+        try {
+          await invoke('start_pipeline', { input_device, output_device });
+        } catch (e) {
+          pipelineRunning = false;
+          renderPage();
+          alert('Failed to restart: ' + e);
+        }
+      }
+    });
+  });
+
   // Monitor toggle
   document.querySelectorAll('[data-action="toggle-monitor"]').forEach(el => {
     el.addEventListener('click', async () => {
