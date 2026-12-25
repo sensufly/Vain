@@ -136,21 +136,24 @@ impl MicPipeline {
         let input_default = input_device.default_input_config().map_err(|e| e.to_string())?;
         let output_default = output_device.default_output_config().map_err(|e| e.to_string())?;
 
-        let sample_rate = input_default.sample_rate().0;
+        let input_sr = input_default.sample_rate().0;
+        let output_sr = output_default.sample_rate().0;
         let input_channels = input_default.channels();
         let output_channels = output_default.channels();
 
         let input_config = StreamConfig {
             channels: input_channels,
-            sample_rate: SampleRate(sample_rate),
+            sample_rate: SampleRate(input_sr),
             buffer_size: cpal::BufferSize::Default,
         };
 
         let output_config = StreamConfig {
             channels: output_channels,
-            sample_rate: SampleRate(sample_rate),
+            sample_rate: SampleRate(output_sr),
             buffer_size: cpal::BufferSize::Default,
         };
+
+        let sample_rate = input_sr;
 
         let (tx, rx): (Sender<f32>, Receiver<f32>) = bounded(4096);
 
