@@ -133,19 +133,23 @@ impl MicPipeline {
             host.default_output_device().ok_or("No default output device")?
         };
 
-        let sample_rate = 48000u32;
-        let channels = 1u16;
+        let input_default = input_device.default_input_config().map_err(|e| e.to_string())?;
+        let output_default = output_device.default_output_config().map_err(|e| e.to_string())?;
+
+        let sample_rate = input_default.sample_rate().0;
+        let input_channels = input_default.channels();
+        let output_channels = output_default.channels();
 
         let input_config = StreamConfig {
-            channels,
+            channels: input_channels,
             sample_rate: SampleRate(sample_rate),
-            buffer_size: cpal::BufferSize::Fixed(256),
+            buffer_size: cpal::BufferSize::Default,
         };
 
         let output_config = StreamConfig {
-            channels,
+            channels: output_channels,
             sample_rate: SampleRate(sample_rate),
-            buffer_size: cpal::BufferSize::Fixed(256),
+            buffer_size: cpal::BufferSize::Default,
         };
 
         let (tx, rx): (Sender<f32>, Receiver<f32>) = bounded(4096);
@@ -159,11 +163,13 @@ impl MicPipeline {
 
         let sr = sample_rate as f32;
 
+        let in_ch = input_channels as usize;
         let input_stream = input_device.build_input_stream(
             &input_config,
             move |data: &[f32], _: &cpal::InputCallbackInfo| {
                 let mut peak = 0.0f32;
-                for &sample in data {
+                for frame in data.chunks(in_ch) {
+                    let sample = frame[0];
                     peak = peak.max(sample.abs());
                     let _ = tx.try_send(sample);
                 }
@@ -175,21 +181,24 @@ impl MicPipeline {
 
         let mut chain = ProcessorChain::from_params(sr, &params.read());
         let mut rebuild_counter = 0u32;
+        let out_ch = output_channels as usize;
 
         let output_stream = output_device.build_output_stream(
             &output_config,
             move |data: &mut [f32], _: &cpal::OutputCallbackInfo| {
                 rebuild_counter += 1;
-                // Rebuild chain every ~1 second to pick up param changes
                 if rebuild_counter % 187 == 0 {
                     chain = ProcessorChain::from_params(sr, &params.read());
                 }
 
                 let mut peak = 0.0f32;
-                for sample in data.iter_mut() {
+                for frame in data.chunks_mut(out_ch) {
                     let s = rx.try_recv().unwrap_or(0.0);
                     let out = chain.process(s);
-                    *sample = if chain.monitor { out } else { 0.0 };
+                    let val = if chain.monitor { out } else { 0.0 };
+                    for ch in frame.iter_mut() {
+                        *ch = val;
+                    }
                     peak = peak.max(out.abs());
                 }
                 *output_level.write() = peak;
