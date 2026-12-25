@@ -890,13 +890,14 @@ function attachPageEvents() {
       } else {
         const inputSel = document.querySelector('[data-action="select-input-device"]');
         const outputSel = document.querySelector('[data-action="select-output-device"]');
-        const inputDevice = inputSel?.value || null;
-        const outputDevice = outputSel?.value || null;
+        const input_device = inputSel?.value || null;
+        const output_device = outputSel?.value || null;
         try {
-          await invoke('start_pipeline', { inputDevice, outputDevice });
+          await invoke('start_pipeline', { input_device, output_device });
           pipelineRunning = true;
         } catch (e) {
           console.error('Pipeline start error:', e);
+          alert('Failed to start: ' + e);
         }
       }
       renderPage();
@@ -912,13 +913,14 @@ function attachPageEvents() {
       } else {
         const inputSel = document.querySelector('[data-action="select-input-device"]');
         const outputSel = document.querySelector('[data-action="select-output-device"]');
-        const inputDevice = inputSel?.value || null;
-        const outputDevice = outputSel?.value || null;
+        const input_device = inputSel?.value || null;
+        const output_device = outputSel?.value || null;
         try {
-          await invoke('start_pipeline', { inputDevice, outputDevice });
+          await invoke('start_pipeline', { input_device, output_device });
           pipelineRunning = true;
         } catch (e) {
           console.error('Mic test start error:', e);
+          alert('Failed to start: ' + e);
         }
       }
       renderPage();
