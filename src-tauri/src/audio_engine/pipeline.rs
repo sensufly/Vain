@@ -26,6 +26,7 @@ struct ProcessorChain {
     echo_enabled: bool,
     pitch_enabled: bool,
     pre_gain: f32,
+    monitor: bool,
 }
 
 impl ProcessorChain {
@@ -63,6 +64,7 @@ impl ProcessorChain {
             echo_enabled: p.echo.enabled,
             pitch_enabled: p.pitch.enabled,
             pre_gain: db_to_linear(p.pre_gain),
+            monitor: p.monitor,
         }
     }
 
@@ -187,7 +189,7 @@ impl MicPipeline {
                 for sample in data.iter_mut() {
                     let s = rx.try_recv().unwrap_or(0.0);
                     let out = chain.process(s);
-                    *sample = out;
+                    *sample = if chain.monitor { out } else { 0.0 };
                     peak = peak.max(out.abs());
                 }
                 *output_level.write() = peak;
