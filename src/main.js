@@ -369,7 +369,37 @@ function renderMicrophone() {
       </div>
     </div>
 
-    <div class="page-subtitle" style="margin-top:20px">Voice Effects</div>
+    <div class="page-subtitle" style="margin-top:20px">Voice Presets</div>
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+        <button class="btn btn-primary" data-action="voice-preset" data-preset="deep" style="padding:12px 8px;font-size:12px">
+          🔊 Deep Voice
+        </button>
+        <button class="btn btn-primary" data-action="voice-preset" data-preset="chipmunk" style="padding:12px 8px;font-size:12px">
+          🐿 Chipmunk
+        </button>
+        <button class="btn btn-primary" data-action="voice-preset" data-preset="robot" style="padding:12px 8px;font-size:12px">
+          🤖 Robot
+        </button>
+        <button class="btn btn-primary" data-action="voice-preset" data-preset="radio" style="padding:12px 8px;font-size:12px">
+          📻 Radio
+        </button>
+        <button class="btn btn-primary" data-action="voice-preset" data-preset="cave" style="padding:12px 8px;font-size:12px">
+          🏔 Cave
+        </button>
+        <button class="btn btn-primary" data-action="voice-preset" data-preset="telephone" style="padding:12px 8px;font-size:12px">
+          📞 Telephone
+        </button>
+        <button class="btn btn-primary" data-action="voice-preset" data-preset="monster" style="padding:12px 8px;font-size:12px">
+          👹 Monster
+        </button>
+        <button class="btn" data-action="voice-preset" data-preset="reset" style="padding:12px 8px;font-size:12px">
+          ↩ Reset
+        </button>
+      </div>
+    </div>
+
+    <div class="page-subtitle">Voice Effects</div>
 
     <div class="effect-block">
       <div class="effect-header">
@@ -861,6 +891,91 @@ function attachPageEvents() {
     el.addEventListener('click', async () => {
       devices = await invoke('get_devices');
       renderPage();
+    });
+  });
+
+  // Voice presets
+  const voicePresets = {
+    deep: {
+      pre_gain: 3, monitor: true,
+      pitch: { enabled: true, semitones: -8, mix: 1.0 },
+      reverb: { enabled: true, decay: 0.3, mix: 0.15 },
+      echo: { enabled: false, delay_ms: 0, feedback: 0, mix: 0 },
+      compressor: { enabled: true, threshold: -20, ratio: 4, attack_ms: 10, release_ms: 100, knee: 6, makeup_gain: 6 },
+      noise_gate: { enabled: true, threshold: -45, attack_ms: 1, release_ms: 50, hold_ms: 20 },
+    },
+    chipmunk: {
+      pre_gain: 0, monitor: true,
+      pitch: { enabled: true, semitones: 10, mix: 1.0 },
+      reverb: { enabled: false, decay: 0.2, mix: 0 },
+      echo: { enabled: false, delay_ms: 0, feedback: 0, mix: 0 },
+      compressor: { enabled: true, threshold: -15, ratio: 3, attack_ms: 5, release_ms: 80, knee: 4, makeup_gain: 3 },
+      noise_gate: { enabled: true, threshold: -45, attack_ms: 1, release_ms: 50, hold_ms: 20 },
+    },
+    robot: {
+      pre_gain: 2, monitor: true,
+      pitch: { enabled: true, semitones: -3, mix: 0.7 },
+      reverb: { enabled: true, decay: 0.6, mix: 0.4 },
+      echo: { enabled: true, delay_ms: 30, feedback: 0.5, mix: 0.5 },
+      compressor: { enabled: true, threshold: -10, ratio: 20, attack_ms: 1, release_ms: 50, knee: 0, makeup_gain: 8 },
+      noise_gate: { enabled: true, threshold: -40, attack_ms: 1, release_ms: 30, hold_ms: 10 },
+    },
+    radio: {
+      pre_gain: 5, monitor: true,
+      pitch: { enabled: false, semitones: 0, mix: 1.0 },
+      reverb: { enabled: false, decay: 0.1, mix: 0 },
+      echo: { enabled: false, delay_ms: 0, feedback: 0, mix: 0 },
+      compressor: { enabled: true, threshold: -25, ratio: 8, attack_ms: 5, release_ms: 50, knee: 3, makeup_gain: 10 },
+      noise_gate: { enabled: true, threshold: -40, attack_ms: 1, release_ms: 40, hold_ms: 15 },
+    },
+    cave: {
+      pre_gain: 2, monitor: true,
+      pitch: { enabled: true, semitones: -2, mix: 0.8 },
+      reverb: { enabled: true, decay: 0.95, mix: 0.7 },
+      echo: { enabled: true, delay_ms: 250, feedback: 0.6, mix: 0.5 },
+      compressor: { enabled: true, threshold: -20, ratio: 3, attack_ms: 15, release_ms: 150, knee: 6, makeup_gain: 4 },
+      noise_gate: { enabled: true, threshold: -50, attack_ms: 1, release_ms: 80, hold_ms: 30 },
+    },
+    telephone: {
+      pre_gain: 4, monitor: true,
+      pitch: { enabled: false, semitones: 0, mix: 1.0 },
+      reverb: { enabled: false, decay: 0.1, mix: 0 },
+      echo: { enabled: false, delay_ms: 0, feedback: 0, mix: 0 },
+      compressor: { enabled: true, threshold: -15, ratio: 10, attack_ms: 3, release_ms: 40, knee: 0, makeup_gain: 12 },
+      noise_gate: { enabled: true, threshold: -35, attack_ms: 1, release_ms: 30, hold_ms: 10 },
+    },
+    monster: {
+      pre_gain: 5, monitor: true,
+      pitch: { enabled: true, semitones: -12, mix: 1.0 },
+      reverb: { enabled: true, decay: 0.7, mix: 0.4 },
+      echo: { enabled: true, delay_ms: 80, feedback: 0.4, mix: 0.3 },
+      compressor: { enabled: true, threshold: -20, ratio: 6, attack_ms: 8, release_ms: 80, knee: 4, makeup_gain: 8 },
+      noise_gate: { enabled: true, threshold: -50, attack_ms: 1, release_ms: 60, hold_ms: 25 },
+    },
+    reset: {
+      pre_gain: 0, monitor: true,
+      pitch: { enabled: false, semitones: 0, mix: 1.0 },
+      reverb: { enabled: false, decay: 0.3, mix: 0.3 },
+      echo: { enabled: false, delay_ms: 200, feedback: 0.3, mix: 0.3 },
+      compressor: { enabled: true, threshold: -18, ratio: 3, attack_ms: 10, release_ms: 100, knee: 6, makeup_gain: 4 },
+      noise_gate: { enabled: true, threshold: -40, attack_ms: 1, release_ms: 50, hold_ms: 20 },
+    },
+  };
+
+  document.querySelectorAll('[data-action="voice-preset"]').forEach(el => {
+    el.addEventListener('click', async () => {
+      const preset = voicePresets[el.dataset.preset];
+      if (!preset) return;
+      micProcessing.pre_gain = preset.pre_gain;
+      micProcessing.monitor = preset.monitor;
+      micProcessing.pitch = { ...micProcessing.pitch, ...preset.pitch };
+      micProcessing.reverb = { ...micProcessing.reverb, ...preset.reverb };
+      micProcessing.echo = { ...micProcessing.echo, ...preset.echo };
+      micProcessing.compressor = { ...micProcessing.compressor, ...preset.compressor };
+      micProcessing.noise_gate = { ...micProcessing.noise_gate, ...preset.noise_gate };
+      await invoke('set_mic_processing', { processing: micProcessing });
+      renderPage();
+      showToast('Preset: ' + el.textContent.trim());
     });
   });
 
