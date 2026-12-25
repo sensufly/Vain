@@ -91,12 +91,14 @@ body {
 }
 
 .sidebar {
-  width: 64px;
+  width: 72px;
   background: var(--bg-secondary);
   border-right: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
-  padding: 8px 0;
+  align-items: center;
+  padding: 12px 0;
+  gap: 2px;
   flex-shrink: 0;
 }
 
@@ -104,8 +106,10 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  justify-content: center;
+  gap: 4px;
   padding: 10px 0;
+  width: 100%;
   border: none;
   background: transparent;
   color: var(--text-muted);
@@ -113,12 +117,15 @@ body {
   transition: all var(--transition);
   position: relative;
   font-size: 9px;
+  font-weight: 500;
   letter-spacing: 0.3px;
+  text-align: center;
 }
 
 .nav-btn svg {
   width: 20px;
   height: 20px;
+  flex-shrink: 0;
   transition: all var(--transition);
 }
 
