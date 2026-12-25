@@ -319,123 +319,161 @@ function renderMicrophone() {
       <canvas class="spectrum-canvas" id="mic-spectrum"></canvas>
     </div>
 
-    <div class="effect-block">
-      <div class="effect-header">
-        <div class="effect-title">Noise Gate</div>
-        <div class="toggle ${ng.enabled ? 'on' : ''}" data-action="toggle-effect" data-effect="noise_gate"></div>
-      </div>
-      <div class="param-grid">
-        ${paramSlider('Threshold', ng.threshold, -80, 0, 'dB', 'noise_gate', 'threshold')}
-        ${paramSlider('Attack', ng.attack_ms, 0.1, 50, 'ms', 'noise_gate', 'attack_ms')}
-        ${paramSlider('Release', ng.release_ms, 5, 500, 'ms', 'noise_gate', 'release_ms')}
-        ${paramSlider('Hold', ng.hold_ms, 1, 200, 'ms', 'noise_gate', 'hold_ms')}
-      </div>
-    </div>
-
-    <div class="effect-block">
-      <div class="effect-header">
-        <div class="effect-title">Compressor</div>
-        <div class="toggle ${comp.enabled ? 'on' : ''}" data-action="toggle-effect" data-effect="compressor"></div>
-      </div>
-      <div class="param-grid">
-        ${paramSlider('Threshold', comp.threshold, -60, 0, 'dB', 'compressor', 'threshold')}
-        ${paramSlider('Ratio', comp.ratio, 1, 20, ':1', 'compressor', 'ratio')}
-        ${paramSlider('Attack', comp.attack_ms, 0.1, 100, 'ms', 'compressor', 'attack_ms')}
-        ${paramSlider('Release', comp.release_ms, 10, 1000, 'ms', 'compressor', 'release_ms')}
-        ${paramSlider('Knee', comp.knee, 0, 20, 'dB', 'compressor', 'knee')}
-        ${paramSlider('Makeup', comp.makeup_gain, 0, 24, 'dB', 'compressor', 'makeup_gain')}
-      </div>
-    </div>
-
-    <div class="effect-block">
-      <div class="effect-header">
-        <div class="effect-title">Limiter</div>
-        <div class="toggle ${lim.enabled ? 'on' : ''}" data-action="toggle-effect" data-effect="limiter"></div>
-      </div>
-      <div class="param-grid">
-        ${paramSlider('Threshold', lim.threshold, -20, 0, 'dB', 'limiter', 'threshold')}
-        ${paramSlider('Release', lim.release_ms, 5, 500, 'ms', 'limiter', 'release_ms')}
-      </div>
-    </div>
-
-    <div class="effect-block">
-      <div class="effect-header">
-        <div class="effect-title">De-Esser</div>
-        <div class="toggle ${de.enabled ? 'on' : ''}" data-action="toggle-effect" data-effect="de_esser"></div>
-      </div>
-      <div class="param-grid">
-        ${paramSlider('Threshold', de.threshold, -40, 0, 'dB', 'de_esser', 'threshold')}
-        ${paramSlider('Frequency', de.frequency, 2000, 12000, 'Hz', 'de_esser', 'frequency')}
-      </div>
-    </div>
-
-    <div class="page-subtitle" style="margin-top:20px">Voice Presets</div>
+    <div class="page-subtitle" style="margin-top:16px">Voice Presets</div>
     <div class="card" style="margin-bottom:16px">
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
-        <button class="btn btn-primary" data-action="voice-preset" data-preset="deep" style="padding:12px 8px;font-size:12px">
-          🔊 Deep Voice
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+        <button class="preset-btn" data-action="voice-preset" data-preset="reset">
+          <div class="preset-icon">🎙</div><div class="preset-name">Clean</div>
         </button>
-        <button class="btn btn-primary" data-action="voice-preset" data-preset="chipmunk" style="padding:12px 8px;font-size:12px">
-          🐿 Chipmunk
+        <button class="preset-btn" data-action="voice-preset" data-preset="deep">
+          <div class="preset-icon">🔊</div><div class="preset-name">Deep</div>
         </button>
-        <button class="btn btn-primary" data-action="voice-preset" data-preset="robot" style="padding:12px 8px;font-size:12px">
-          🤖 Robot
+        <button class="preset-btn" data-action="voice-preset" data-preset="chipmunk">
+          <div class="preset-icon">🐿</div><div class="preset-name">Chipmunk</div>
         </button>
-        <button class="btn btn-primary" data-action="voice-preset" data-preset="radio" style="padding:12px 8px;font-size:12px">
-          📻 Radio
+        <button class="preset-btn" data-action="voice-preset" data-preset="robot">
+          <div class="preset-icon">🤖</div><div class="preset-name">Robot</div>
         </button>
-        <button class="btn btn-primary" data-action="voice-preset" data-preset="cave" style="padding:12px 8px;font-size:12px">
-          🏔 Cave
+        <button class="preset-btn" data-action="voice-preset" data-preset="radio">
+          <div class="preset-icon">📻</div><div class="preset-name">Radio</div>
         </button>
-        <button class="btn btn-primary" data-action="voice-preset" data-preset="telephone" style="padding:12px 8px;font-size:12px">
-          📞 Telephone
+        <button class="preset-btn" data-action="voice-preset" data-preset="cave">
+          <div class="preset-icon">🏔</div><div class="preset-name">Cave</div>
         </button>
-        <button class="btn btn-primary" data-action="voice-preset" data-preset="monster" style="padding:12px 8px;font-size:12px">
-          👹 Monster
+        <button class="preset-btn" data-action="voice-preset" data-preset="telephone">
+          <div class="preset-icon">📞</div><div class="preset-name">Phone</div>
         </button>
-        <button class="btn" data-action="voice-preset" data-preset="reset" style="padding:12px 8px;font-size:12px">
-          ↩ Reset
+        <button class="preset-btn" data-action="voice-preset" data-preset="monster">
+          <div class="preset-icon">👹</div><div class="preset-name">Monster</div>
         </button>
       </div>
     </div>
 
-    <div class="page-subtitle">Voice Effects</div>
-
-    <div class="effect-block">
-      <div class="effect-header">
-        <div class="effect-title">Pitch Shifter</div>
-        <div class="toggle ${(micProcessing.pitch?.enabled) ? 'on' : ''}" data-action="toggle-effect" data-effect="pitch"></div>
+    <div class="page-subtitle">Simple Controls</div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="simple-control">
+        <div class="simple-label">🎚 Volume</div>
+        <input type="range" min="-20" max="20" value="${micProcessing.pre_gain || 0}" step="1"
+          data-action="mic-param" data-effect="pre_gain" data-param="value" data-unit="dB" class="simple-slider">
+        <span class="simple-value" id="pv-pre_gain-value">${micProcessing.pre_gain || 0} dB</span>
       </div>
-      <div class="param-grid">
-        ${paramSlider('Semitones', micProcessing.pitch?.semitones || 0, -12, 12, 'st', 'pitch', 'semitones')}
-        ${paramSlider('Mix', (micProcessing.pitch?.mix || 1) * 100, 0, 100, '%', 'pitch', 'mix')}
+      <div class="simple-control">
+        <div class="simple-label">🎵 Pitch</div>
+        <input type="range" min="-12" max="12" value="${micProcessing.pitch?.semitones || 0}" step="1"
+          data-action="simple-pitch" class="simple-slider">
+        <span class="simple-value" id="simple-pitch-val">${micProcessing.pitch?.semitones || 0} st</span>
+      </div>
+      <div class="simple-control">
+        <div class="simple-label">🔈 Bass</div>
+        <input type="range" min="0" max="100" value="${Math.round((micProcessing.compressor?.makeup_gain || 4) / 24 * 100)}" step="1"
+          data-action="simple-bass" class="simple-slider">
+        <span class="simple-value" id="simple-bass-val">${Math.round((micProcessing.compressor?.makeup_gain || 4) / 24 * 100)}%</span>
+      </div>
+      <div class="simple-control">
+        <div class="simple-label">🔉 Reverb</div>
+        <input type="range" min="0" max="100" value="${Math.round((micProcessing.reverb?.mix || 0) * 100)}" step="1"
+          data-action="simple-reverb" class="simple-slider">
+        <span class="simple-value" id="simple-reverb-val">${Math.round((micProcessing.reverb?.mix || 0) * 100)}%</span>
+      </div>
+      <div class="simple-control">
+        <div class="simple-label">🔁 Echo</div>
+        <input type="range" min="0" max="100" value="${Math.round((micProcessing.echo?.mix || 0) * 100)}" step="1"
+          data-action="simple-echo" class="simple-slider">
+        <span class="simple-value" id="simple-echo-val">${Math.round((micProcessing.echo?.mix || 0) * 100)}%</span>
+      </div>
+      <div class="simple-control">
+        <div class="simple-label">🚪 Noise Gate</div>
+        <div class="toggle ${ng.enabled ? 'on' : ''}" data-action="toggle-effect" data-effect="noise_gate" style="margin-left:auto"></div>
       </div>
     </div>
 
-    <div class="effect-block">
-      <div class="effect-header">
-        <div class="effect-title">Reverb</div>
-        <div class="toggle ${(micProcessing.reverb?.enabled) ? 'on' : ''}" data-action="toggle-effect" data-effect="reverb"></div>
+    <div style="text-align:center;margin-bottom:16px">
+      <button class="btn" data-action="toggle-advanced" style="font-size:11px;padding:6px 16px;opacity:0.7">
+        ⚙ Advanced Settings
+      </button>
+    </div>
+
+    <div id="advanced-section" style="display:none">
+      <div class="effect-block">
+        <div class="effect-header">
+          <div class="effect-title">Noise Gate</div>
+          <div class="toggle ${ng.enabled ? 'on' : ''}" data-action="toggle-effect" data-effect="noise_gate"></div>
+        </div>
+        <div class="param-grid">
+          ${paramSlider('Threshold', ng.threshold, -80, 0, 'dB', 'noise_gate', 'threshold')}
+          ${paramSlider('Attack', ng.attack_ms, 0.1, 50, 'ms', 'noise_gate', 'attack_ms')}
+          ${paramSlider('Release', ng.release_ms, 5, 500, 'ms', 'noise_gate', 'release_ms')}
+          ${paramSlider('Hold', ng.hold_ms, 1, 200, 'ms', 'noise_gate', 'hold_ms')}
+        </div>
       </div>
-      <div class="param-grid">
-        ${paramSlider('Decay', (micProcessing.reverb?.decay || 0.5) * 100, 0, 100, '%', 'reverb', 'decay')}
-        ${paramSlider('Mix', (micProcessing.reverb?.mix || 0.2) * 100, 0, 100, '%', 'reverb', 'mix')}
+      <div class="effect-block">
+        <div class="effect-header">
+          <div class="effect-title">Compressor</div>
+          <div class="toggle ${comp.enabled ? 'on' : ''}" data-action="toggle-effect" data-effect="compressor"></div>
+        </div>
+        <div class="param-grid">
+          ${paramSlider('Threshold', comp.threshold, -60, 0, 'dB', 'compressor', 'threshold')}
+          ${paramSlider('Ratio', comp.ratio, 1, 20, ':1', 'compressor', 'ratio')}
+          ${paramSlider('Attack', comp.attack_ms, 0.1, 100, 'ms', 'compressor', 'attack_ms')}
+          ${paramSlider('Release', comp.release_ms, 10, 1000, 'ms', 'compressor', 'release_ms')}
+          ${paramSlider('Knee', comp.knee, 0, 20, 'dB', 'compressor', 'knee')}
+          ${paramSlider('Makeup', comp.makeup_gain, 0, 24, 'dB', 'compressor', 'makeup_gain')}
+        </div>
+      </div>
+      <div class="effect-block">
+        <div class="effect-header">
+          <div class="effect-title">Limiter</div>
+          <div class="toggle ${lim.enabled ? 'on' : ''}" data-action="toggle-effect" data-effect="limiter"></div>
+        </div>
+        <div class="param-grid">
+          ${paramSlider('Threshold', lim.threshold, -20, 0, 'dB', 'limiter', 'threshold')}
+          ${paramSlider('Release', lim.release_ms, 5, 500, 'ms', 'limiter', 'release_ms')}
+        </div>
+      </div>
+      <div class="effect-block">
+        <div class="effect-header">
+          <div class="effect-title">De-Esser</div>
+          <div class="toggle ${de.enabled ? 'on' : ''}" data-action="toggle-effect" data-effect="de_esser"></div>
+        </div>
+        <div class="param-grid">
+          ${paramSlider('Threshold', de.threshold, -40, 0, 'dB', 'de_esser', 'threshold')}
+          ${paramSlider('Frequency', de.frequency, 2000, 12000, 'Hz', 'de_esser', 'frequency')}
+        </div>
+      </div>
+      <div class="effect-block">
+        <div class="effect-header">
+          <div class="effect-title">Pitch Shifter</div>
+          <div class="toggle ${(micProcessing.pitch?.enabled) ? 'on' : ''}" data-action="toggle-effect" data-effect="pitch"></div>
+        </div>
+        <div class="param-grid">
+          ${paramSlider('Semitones', micProcessing.pitch?.semitones || 0, -12, 12, 'st', 'pitch', 'semitones')}
+          ${paramSlider('Mix', (micProcessing.pitch?.mix || 1) * 100, 0, 100, '%', 'pitch', 'mix')}
+        </div>
+      </div>
+      <div class="effect-block">
+        <div class="effect-header">
+          <div class="effect-title">Reverb</div>
+          <div class="toggle ${(micProcessing.reverb?.enabled) ? 'on' : ''}" data-action="toggle-effect" data-effect="reverb"></div>
+        </div>
+        <div class="param-grid">
+          ${paramSlider('Decay', (micProcessing.reverb?.decay || 0.5) * 100, 0, 100, '%', 'reverb', 'decay')}
+          ${paramSlider('Mix', (micProcessing.reverb?.mix || 0.2) * 100, 0, 100, '%', 'reverb', 'mix')}
+        </div>
+      </div>
+      <div class="effect-block">
+        <div class="effect-header">
+          <div class="effect-title">Echo / Delay</div>
+          <div class="toggle ${(micProcessing.echo?.enabled) ? 'on' : ''}" data-action="toggle-effect" data-effect="echo"></div>
+        </div>
+        <div class="param-grid">
+          ${paramSlider('Delay', micProcessing.echo?.delay_ms || 250, 10, 1000, 'ms', 'echo', 'delay_ms')}
+          ${paramSlider('Feedback', (micProcessing.echo?.feedback || 0.3) * 100, 0, 95, '%', 'echo', 'feedback')}
+          ${paramSlider('Mix', (micProcessing.echo?.mix || 0.2) * 100, 0, 100, '%', 'echo', 'mix')}
+        </div>
       </div>
     </div>
 
-    <div class="effect-block">
-      <div class="effect-header">
-        <div class="effect-title">Echo / Delay</div>
-        <div class="toggle ${(micProcessing.echo?.enabled) ? 'on' : ''}" data-action="toggle-effect" data-effect="echo"></div>
-      </div>
-      <div class="param-grid">
-        ${paramSlider('Delay', micProcessing.echo?.delay_ms || 250, 10, 1000, 'ms', 'echo', 'delay_ms')}
-        ${paramSlider('Feedback', (micProcessing.echo?.feedback || 0.3) * 100, 0, 95, '%', 'echo', 'feedback')}
-        ${paramSlider('Mix', (micProcessing.echo?.mix || 0.2) * 100, 0, 100, '%', 'echo', 'mix')}
-      </div>
-    </div>
-
-    <div class="page-subtitle" style="margin-top:20px">Mic Test</div>
+    <div class="page-subtitle" style="margin-top:16px">Mic Test</div>
     <div class="card mic-test-card">
       <div style="display:flex;align-items:center;gap:16px">
         <button class="btn ${pipelineRunning ? 'btn-danger' : 'btn-primary'}" data-action="toggle-mic-test" style="min-width:160px;font-size:14px;padding:12px 20px">
@@ -443,7 +481,7 @@ function renderMicrophone() {
         </button>
         <div>
           <div style="font-weight:600;font-size:13px">${pipelineRunning ? 'Listening...' : 'Click to hear your voice'}</div>
-          <div style="font-size:11px;color:var(--text-muted)">Routes your mic through the full processing chain to your speakers/headphones</div>
+          <div style="font-size:11px;color:var(--text-muted)">Routes your mic through the full processing chain</div>
         </div>
       </div>
       ${pipelineRunning ? `
@@ -891,6 +929,60 @@ function attachPageEvents() {
     el.addEventListener('click', async () => {
       devices = await invoke('get_devices');
       renderPage();
+    });
+  });
+
+  // Simple controls
+  document.querySelectorAll('[data-action="simple-pitch"]').forEach(el => {
+    el.addEventListener('input', async () => {
+      const val = parseInt(el.value);
+      micProcessing.pitch = micProcessing.pitch || {};
+      micProcessing.pitch.semitones = val;
+      micProcessing.pitch.enabled = val !== 0;
+      micProcessing.pitch.mix = 1.0;
+      document.getElementById('simple-pitch-val').textContent = val + ' st';
+      await invoke('set_mic_processing', { processing: micProcessing });
+    });
+  });
+  document.querySelectorAll('[data-action="simple-bass"]').forEach(el => {
+    el.addEventListener('input', async () => {
+      const pct = parseInt(el.value);
+      micProcessing.compressor = micProcessing.compressor || {};
+      micProcessing.compressor.makeup_gain = Math.round(pct / 100 * 24);
+      micProcessing.compressor.enabled = true;
+      document.getElementById('simple-bass-val').textContent = pct + '%';
+      await invoke('set_mic_processing', { processing: micProcessing });
+    });
+  });
+  document.querySelectorAll('[data-action="simple-reverb"]').forEach(el => {
+    el.addEventListener('input', async () => {
+      const pct = parseInt(el.value);
+      micProcessing.reverb = micProcessing.reverb || {};
+      micProcessing.reverb.mix = pct / 100;
+      micProcessing.reverb.decay = 0.5 + (pct / 100) * 0.45;
+      micProcessing.reverb.enabled = pct > 0;
+      document.getElementById('simple-reverb-val').textContent = pct + '%';
+      await invoke('set_mic_processing', { processing: micProcessing });
+    });
+  });
+  document.querySelectorAll('[data-action="simple-echo"]').forEach(el => {
+    el.addEventListener('input', async () => {
+      const pct = parseInt(el.value);
+      micProcessing.echo = micProcessing.echo || {};
+      micProcessing.echo.mix = pct / 100;
+      micProcessing.echo.delay_ms = 200;
+      micProcessing.echo.feedback = 0.3 + (pct / 100) * 0.3;
+      micProcessing.echo.enabled = pct > 0;
+      document.getElementById('simple-echo-val').textContent = pct + '%';
+      await invoke('set_mic_processing', { processing: micProcessing });
+    });
+  });
+
+  // Advanced toggle
+  document.querySelectorAll('[data-action="toggle-advanced"]').forEach(el => {
+    el.addEventListener('click', () => {
+      const sec = document.getElementById('advanced-section');
+      if (sec) sec.style.display = sec.style.display === 'none' ? 'block' : 'none';
     });
   });
 
