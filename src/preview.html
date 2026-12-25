@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vain</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.__TAURI__ = { core: { invoke: async function(cmd) {
+      const data = {
+        get_channels: [
+          {id:'mic',name:'Microphone',volume:0.8,muted:false,solo:false,peak_l:0,peak_r:0,rms_l:0,rms_r:0},
+          {id:'system',name:'System',volume:1.0,muted:false,solo:false,peak_l:0,peak_r:0,rms_l:0,rms_r:0},
+          {id:'game',name:'Game',volume:0.9,muted:false,solo:false,peak_l:0,peak_r:0,rms_l:0,rms_r:0},
+          {id:'chat',name:'Chat',volume:1.0,muted:false,solo:false,peak_l:0,peak_r:0,rms_l:0,rms_r:0},
+          {id:'music',name:'Music',volume:0.7,muted:false,solo:false,peak_l:0,peak_r:0,rms_l:0,rms_r:0},
+          {id:'browser',name:'Browser',volume:0.8,muted:false,solo:false,peak_l:0,peak_r:0,rms_l:0,rms_r:0}
+        ],
+        get_master_volume: 1.0,
+        get_mic_processing: {
+          pre_gain:0,monitor:false,
+          noise_gate:{enabled:true,threshold:-40,attack_ms:1,release_ms:50,hold_ms:20},
+          compressor:{enabled:true,threshold:-18,ratio:3,attack_ms:10,release_ms:100,knee:6,makeup_gain:4},
+          eq:{enabled:true,bands:[{frequency:80,gain:-2,q:1,band_type:'low_shelf'},{frequency:250,gain:-1,q:1.4,band_type:'peak'},{frequency:2000,gain:2,q:1,band_type:'peak'},{frequency:5000,gain:3,q:0.8,band_type:'high_shelf'}],high_pass:80,low_pass:16000},
+          limiter:{enabled:true,threshold:-1,release_ms:50},
+          de_esser:{enabled:false,threshold:-20,frequency:6000},
+          reverb:{enabled:false,decay:0.5,mix:0.2},
+          echo:{enabled:false,delay_ms:250,feedback:0.3,mix:0.2},
+          pitch:{enabled:false,semitones:0,mix:1.0}
+        },
+        get_devices: [
+          {id:'in_1',name:'Blue Yeti',device_type:'input',is_default:true,sample_rates:[44100,48000,96000],channels:2},
+          {id:'in_2',name:'Realtek Microphone',device_type:'input',is_default:false,sample_rates:[44100,48000],channels:1},
+          {id:'out_1',name:'Speakers (Realtek HD)',device_type:'output',is_default:true,sample_rates:[44100,48000,96000,192000],channels:2},
+          {id:'out_2',name:'Headphones (HyperX)',device_type:'output',is_default:false,sample_rates:[44100,48000,96000],channels:2},
+          {id:'out_3',name:'VoiceMeeter Input (VB-Audio)',device_type:'output',is_default:false,sample_rates:[44100,48000],channels:2},
+          {id:'in_3',name:'VoiceMeeter Output (VB-Audio)',device_type:'input',is_default:false,sample_rates:[44100,48000],channels:2}
+        ],
+        get_audio_sessions: [
+          {pid:1234,name:'Discord',display_name:'Discord',volume:0.85,muted:false,peak:0.3,channel:'chat',icon_path:''},
+          {pid:5678,name:'Spotify',display_name:'Spotify',volume:0.65,muted:false,peak:0.5,channel:'music',icon_path:''},
+          {pid:9012,name:'Chrome',display_name:'Google Chrome',volume:0.9,muted:false,peak:0.2,channel:'browser',icon_path:''},
+          {pid:3456,name:'valorant',display_name:'VALORANT',volume:1.0,muted:false,peak:0.7,channel:'game',icon_path:''}
+        ],
+        get_presets: [
+          {id:'gaming',name:'Gaming',category:'Gaming'},
+          {id:'streaming',name:'Streaming',category:'Streaming'},
+          {id:'discord',name:'Discord Chat',category:'Voice Chat'},
+          {id:'music',name:'Music Listening',category:'Music'},
+          {id:'podcast',name:'Podcasting',category:'Recording'},
+          {id:'studio',name:'Studio Mic',category:'Recording'}
+        ],
+        get_mixer_state: {routes:[]},
+        get_pipeline_status: {running:false,input_level:0,output_level:0,gain_reduction:0},
+        start_pipeline: 'Pipeline started',
+        stop_pipeline: 'Pipeline stopped',
+        toggle_mic_mute: false,
+        get_mic_muted: false,
+        save_settings: 'Settings saved',
+        load_settings: 'No saved settings',
+      };
+      return data[cmd] !== undefined ? data[cmd] : null;
+    }}};
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div class="titlebar" data-tauri-drag-region>
+      <div class="titlebar-brand">
+        <svg class="logo" viewBox="0 0 32 32" width="18" height="18">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b088ff"/><stop offset="100%" stop-color="#7c4dff"/></linearGradient></defs>
+          <path d="M6 4L16 28L26 4H22L16 20L10 4Z" fill="url(#lg)"/>
+        </svg>
+        <span class="titlebar-title">Vain</span>
+      </div>
+      <div class="titlebar-controls">
+        <button class="tb-btn" id="btn-min">─</button>
+        <button class="tb-btn" id="btn-max">□</button>
+        <button class="tb-btn tb-close" id="btn-close">✕</button>
+      </div>
+    </div>
+    <div class="layout">
+      <nav class="sidebar">
+        <div class="nav-section">
+          <button class="nav-btn active" data-page="dashboard"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" fill="currentColor"/></svg><span>Dashboard</span></button>
+          <button class="nav-btn" data-page="mixer"><svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z" fill="currentColor"/></svg><span>Mixer</span></button>
+          <button class="nav-btn" data-page="microphone"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z" fill="currentColor"/></svg><span>Mic</span></button>
+          <button class="nav-btn" data-page="equalizer"><svg viewBox="0 0 24 24"><path d="M7 18h2V6H7v12zm4 4h2V2h-2v20zm-8-8h2v-4H3v4zm12 4h2V6h-2v12zm4-8v4h2v-4h-2z" fill="currentColor"/></svg><span>EQ</span></button>
+          <button class="nav-btn" data-page="apps"><svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z" fill="currentColor"/></svg><span>Apps</span></button>
+          <button class="nav-btn" data-page="devices"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 00-9 9v7c0 1.1.9 2 2 2h4v-8H5v-1a7 7 0 0114 0v1h-4v8h4c1.1 0 2-.9 2-2v-7a9 9 0 00-9-9z" fill="currentColor"/></svg><span>Devices</span></button>
+          <button class="nav-btn" data-page="presets"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z" fill="currentColor"/></svg><span>Presets</span></button>
+          <button class="nav-btn" data-page="settings"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L14.4 2.81a.49.49 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41L9.25 5.35c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.73 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1112 8.4a3.6 3.6 0 010 7.2z" fill="currentColor"/></svg><span>Settings</span></button>
+        </div>
+      </nav>
+      <main class="content" id="content"></main>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
